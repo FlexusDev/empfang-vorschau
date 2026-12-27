@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Empfang mit Tom, Vorschau</title>
+<meta name="claude:search" content="Vorschau zum Durchklicken: der Empfang einer Arztpraxis mit Telefonassistent, Anliegen, Wartezimmer, Zimmern und Kalender. Alle Patienten sind erfunden, nichts wird gespeichert.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#111;color:#fff;font:16px/1.4 system-ui,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+#bar{display:none;flex:none;gap:8px;white-space:nowrap;align-items:center;justify-content:space-between;padding:6px 12px}
+#bar button{min-height:44px;min-width:52px;border:1px solid #888;border-radius:6px;background:#2a2a2a;color:#fff;font:inherit}
+#pane{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+#size{position:relative;overflow:hidden}
+iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+.small #bar{display:flex}
+</style></head><body>
+<div id="bar"><span id="tip">Quer halten: größer</span><span><button id="minus" aria-label="Kleiner">−</button> <button id="plus" aria-label="Größer">+</button></span></div>
+<div id="pane"><div id="size"><iframe id="app" src="app.html" title="Vorschau des Empfangs"></iframe></div></div>
+<script>{
+const $=i=>document.getElementById(i),app=$('app'),pane=$('pane'),size=$('size');let zoom=1;
+const fit=()=>{const small=innerWidth<1100;document.body.classList.toggle('small',small);
+ const w=small?1280:pane.clientWidth,h=small?800:pane.clientHeight,k=small?pane.clientWidth/w*zoom:1;
+ app.style.width=w+'px';app.style.height=h+'px';app.style.transform='scale('+k+')';size.style.width=w*k+'px';size.style.height=h*k+'px'};
+const to=z=>{const x=(pane.scrollLeft+pane.clientWidth/2)/zoom,y=(pane.scrollTop+pane.clientHeight/2)/zoom,first=zoom===1;zoom=Math.min(4,Math.max(1,z));fit();
+ if(first){pane.scrollLeft=0;pane.scrollTop=0}else{pane.scrollLeft=x*zoom-pane.clientWidth/2;pane.scrollTop=y*zoom-pane.clientHeight/2}};
+$('plus').onclick=()=>to(zoom*1.5);$('minus').onclick=()=>to(zoom/1.5);addEventListener('resize',fit);
+if(innerWidth<innerHeight&&innerWidth<700)zoom=2.25;fit();
+}</script></body></html>
